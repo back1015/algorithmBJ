@@ -24,9 +24,6 @@ for (let i = 0; i < N; i++) {
     const move_cur = direction(command[i]);
     let kingW = chess_board["king"].w + moveW[move_cur];
     let kingH = chess_board["king"].h + moveH[move_cur];
-    /*
-    console.log(`${chess_board["king"].w} + ${moveW[move_cur]}`, kingW);
-    console.log(kingH); */
 
     if (kingW < 65 || kingW > 72 || kingH < 1 || kingH > 8) {
         continue;
@@ -40,9 +37,6 @@ for (let i = 0; i < N; i++) {
         chess_board["stone"].w = stoneW;
         chess_board["stone"].h = stoneH;
     }
-
-    console.log(chess_board);
-    console.log("++++++++++");
     chess_board["king"].w = kingW;
     chess_board["king"].h = kingH;
 }
@@ -74,7 +68,7 @@ function outPutPrint() {
     const kingPrint = `${String.fromCharCode(chess_board["king"].w)}${chess_board["king"].h}`;
     const stonePrint = `${String.fromCharCode(chess_board["stone"].w)}${chess_board["stone"].h}`;
 
-    console.log(kingPrint);
-    console.log(stonePrint);
+    console.log(`${kingPrint}
+${stonePrint}`);
 }
 outPutPrint();
