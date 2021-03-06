@@ -22,7 +22,7 @@ for (let i = 0; i < N; i++) {
                 } else {
                     students[i].count++;
                     students[k].check = true;
-                    break;
+                    break; // <<<<<<<<<
                 }
             }
         }

@@ -17,19 +17,30 @@ const input = line.map((num) => num.split(" ").map(Number));
  *            [0 0 3]
  * [5 6]
  */
-console.log(input);
 
 // 3 * 2 배열 정리
 const firstIdx = input.shift();
-const firstDataRow = firstIdx[0];
-const firstDataCol = firstIdx[1];
-const firstData = input.slice(0, firstDataRow);
-
-// 2 * 3 배열 정리
+const N = firstIdx[0];
+const M = firstIdx[1];
+const A = input.splice(0, N);
 const secondIdx = input.shift();
-const secondDataRow = secondIdx[0];
-const secondDataCol = secondIdx[1];
-const secondData = input.slice(3);
+const K = secondIdx[1];
+const B = input.splice(0, M);
 
-function solution() {}
+// N * M   M * K =  N * K
+function solution() {
+    let result = Array.from(Array(N), () => Array(K).fill(0));
+    for (let n = 0; n < N; n++) {
+        for (let k = 0; k < K; k++) {
+            for (let m = 0; m < M; m++) {
+                console.log(A[n][m], "*", B[m][k], ">>>>", A[n][m] * B[m][k]);
+                result[n][k] += A[n][m] * B[m][k];
+            }
+        }
+    }
+    for (let z = 0; z < result.length; z++) {
+        console.log(result[z].join(" "));
+    }
+}
+
 solution();
